@@ -1,0 +1,23 @@
+APPLICATION DE GESTION DES ÉTUDIANTS (PHP / MySQL)
+
+Installation avec WampServer
+1. Copier le dossier gestion_etudiants dans C:\wamp64\www\
+2. Démarrer WampServer (icône verte).
+3. Ouvrir http://localhost/phpmyadmin (utilisateur : root, sans mot de passe, serveur : MySQL).
+4. Onglet "Importer" > choisir database.sql > Importer.
+5. Ouvrir http://localhost/gestion_etudiants/
+Si votre MySQL a un autre mot de passe ou port, modifier config.php.
+
+Relations
+- filieres (1) ---- (N) etudiants   via etudiants.filiere_id
+- niveaux  (1) ---- (N) etudiants   via etudiants.niveau_id
+Une filière ou un niveau utilisé par un étudiant ne peut pas être supprimé.
+
+Fichiers
+- database.sql       : création de la base, des tables et données d'exemple
+- config.php         : connexion à la base (PDO)
+- index.php          : accueil
+- etudiants.php, filieres.php, niveaux.php               : Afficher et Supprimer
+- etudiant_form.php, filiere_form.php, niveau_form.php   : Ajouter et Modifier
+- includes/          : en-tête et pied de page communs
+- style.css          : mise en forme
